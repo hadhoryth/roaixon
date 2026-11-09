@@ -31,6 +31,15 @@ vim.opt.signcolumn = 'yes'
 vim.opt.colorcolumn = '100'
 vim.opt.cursorline = true
 
+-- Diagnostics: show the full message on its own line(s) under the code
+-- (neovim's default only underlines + puts a sign in the gutter)
+vim.diagnostic.config({
+  virtual_lines = { current_line = true },
+  underline = true,
+  severity_sort = true,
+  float = { border = 'rounded', source = true },
+})
+
 -- Performance
 vim.opt.updatetime = 50
 vim.opt.timeoutlen = 300

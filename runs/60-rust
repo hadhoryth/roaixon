@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+log() {
+  printf "[%s] %s\n" "$(date '+%H:%M:%S')" "$*"
+}
+
+# rustup manages the toolchain; PATH is set in .zsh_profile, so keep the
+# installer away from our shell files.
+export PATH="$HOME/.cargo/bin:$PATH"
+if command -v rustup &>/dev/null; then
+  log "rustup already installed, updating stable"
+  rustup update stable
+else
+  log "Installing rustup (stable)"
+  curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs \
+    | sh -s -- -y --no-modify-path --default-toolchain stable --profile default
+fi
+
+# rust-analyzer itself comes from Mason; it needs the std sources for completion.
+rustup component add rust-src clippy rustfmt
+
+# Nightly rustfmt so rust-analyzer's "rustfmt +nightly" format-on-save resolves
+# (nvim sets rust-analyzer.rustfmt.extraArgs = ["+nightly"]).
+rustup toolchain install nightly --profile minimal --component rustfmt
+
+rustc --version
+cargo --version
+log "Done"

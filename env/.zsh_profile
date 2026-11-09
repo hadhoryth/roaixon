@@ -16,6 +16,9 @@ unset brew_bin
 # Local binaries (fd shim and nvim tarball on Linux)
 [[ ":$PATH:" != *":$HOME/.local/bin:"* ]] && export PATH="$HOME/.local/bin:$PATH"
 
+# Rust (rustup, installed by runs/60-rust)
+[[ -d "$HOME/.cargo/bin" && ":$PATH:" != *":$HOME/.cargo/bin:"* ]] && export PATH="$HOME/.cargo/bin:$PATH"
+
 # Source personal configs
 PERSONAL="$XDG_CONFIG_HOME/personal"
 if [[ -d "$PERSONAL" ]]; then

@@ -19,7 +19,7 @@ nvim              # wait once while plugins and LSP servers install
 
 ## What you get
 
-zsh (Oh My Zsh, Powerlevel10k, autosuggestions) · tmux (resurrect, catppuccin) · Neovim (lua_ls, clangd, ruff) · fzf · ripgrep · fd · direnv · Nerd Fonts
+zsh (Oh My Zsh, Powerlevel10k, autosuggestions) · tmux (resurrect, catppuccin) · Neovim (lua_ls, clangd, ruff, rust_analyzer) · Rust (rustup stable) · fzf · ripgrep · fd · direnv · Nerd Fonts
 
 WezTerm config is included — install WezTerm itself separately.
 

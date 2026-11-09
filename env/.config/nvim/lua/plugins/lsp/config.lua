@@ -37,6 +37,18 @@ return {
                 end,
             })
 
+            -- Rust: format on save via rust-analyzer's rustfmt (conform falls
+            -- back to the LSP for .rs), using nightly for nightly-only options
+            vim.lsp.config('rust_analyzer', {
+                settings = {
+                    ['rust-analyzer'] = {
+                        rustfmt = {
+                            extraArgs = { '+nightly' },
+                        },
+                    },
+                },
+            })
+
             -- Lua: Configured for Neovim development
             vim.lsp.config('lua_ls', {
                 settings = {
@@ -74,7 +86,7 @@ return {
 
             -- Mason installs the servers; mason-lspconfig v2 auto-enables them
             require('mason-lspconfig').setup({
-                ensure_installed = { 'lua_ls', 'clangd', 'ruff' },
+                ensure_installed = { 'lua_ls', 'clangd', 'ruff', 'rust_analyzer' },
             })
         end,
     },
