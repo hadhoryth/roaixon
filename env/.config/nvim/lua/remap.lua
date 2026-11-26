@@ -54,6 +54,13 @@ vim.keymap.set('n', '<leader>t', ':botright split | resize 15 | term<CR>A', {
     desc = 'Open Terminal'
 })
 
+-- Open a terminal on the right with <leader>T
+vim.keymap.set('n', '<leader>T', ':botright vsplit | vertical resize 80 | term<CR>A', {
+    noremap = true,
+    silent = true,
+    desc = 'Open Terminal (right)'
+})
+
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', {
     noremap = true,
     silent = true,

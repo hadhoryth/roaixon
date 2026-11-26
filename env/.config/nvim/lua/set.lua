@@ -54,6 +54,10 @@ vim.opt.completeopt = 'menuone,noselect'
 -- Folding (treesitter-based)
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.opt.foldtext = '' -- show the real (highlighted) first line, e.g. the function signature
+vim.opt.fillchars:append({ fold = ' ' })
+-- Don't auto-open closed folds on h/l or ( { [[ motions (default includes hor,block)
+vim.opt.foldopen = 'mark,percent,quickfix,search,tag,undo'
 vim.opt.foldenable = false
 vim.opt.foldlevel = 99
 

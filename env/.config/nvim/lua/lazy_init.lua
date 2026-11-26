@@ -28,23 +28,20 @@ require('lazy').setup({
 
     -- Theme
     {
-      'catppuccin/nvim',
-      name = 'catppuccin',
+      'ellisonleao/gruvbox.nvim',
       priority = 1000,
       lazy = false,
       opts = {
-        flavour = 'mocha',
-        integrations = {
-          gitsigns = true,
-          mason = true,
-          cmp = true,
-          treesitter = true,
-          telescope = { enabled = true },
+        contrast = 'hard',
+        -- Darker than stock hard (#1d2021). Try #0f1112 for near-black.
+        palette_overrides = {
+          dark0_hard = '#141617',
         },
       },
       config = function(_, opts)
-        require('catppuccin').setup(opts)
-        vim.cmd.colorscheme('catppuccin')
+        require('gruvbox').setup(opts)
+        vim.o.background = 'dark'
+        vim.cmd.colorscheme('gruvbox')
       end,
     },
   },
