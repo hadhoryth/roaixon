@@ -103,7 +103,12 @@ return {
         -- `cargo build`, then debug the produced binary
         local function cargo_build_and_pick()
             vim.notify('cargo build...', vim.log.levels.INFO)
-            local res = vim.system({ 'cargo', 'build', '--message-format=json' }, { text = true }):wait()
+            -- Force full debuginfo: recent nightly cargo defaults the dev profile to
+            -- line-tables-only, which keeps breakpoints working but drops all locals.
+            local res = vim.system({ 'cargo', 'build', '--message-format=json' }, {
+                text = true,
+                env = { CARGO_PROFILE_DEV_DEBUG = 'full' },
+            }):wait()
 
             local exes, errors = {}, {}
             for _, line in ipairs(vim.split(res.stdout or '', '\n', { trimempty = true })) do

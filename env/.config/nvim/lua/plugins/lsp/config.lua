@@ -49,6 +49,15 @@ return {
                 },
             })
 
+            -- Python: pyright for navigation/types; ruff (also enabled) owns
+            -- linting, import sorting and formatting
+            vim.lsp.config('pyright', {
+                settings = {
+                    pyright = { disableOrganizeImports = true },
+                    python = { analysis = { ignore = { '*' } } },
+                },
+            })
+
             -- Lua: Configured for Neovim development
             vim.lsp.config('lua_ls', {
                 settings = {
@@ -86,7 +95,7 @@ return {
 
             -- Mason installs the servers; mason-lspconfig v2 auto-enables them
             require('mason-lspconfig').setup({
-                ensure_installed = { 'lua_ls', 'clangd', 'ruff', 'rust_analyzer' },
+                ensure_installed = { 'lua_ls', 'clangd', 'pyright', 'ruff', 'rust_analyzer' },
             })
         end,
     },
