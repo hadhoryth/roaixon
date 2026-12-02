@@ -13,8 +13,12 @@ if command -v rustup &>/dev/null; then
   rustup update stable
 else
   log "Installing rustup (stable)"
+  # The installer downloads rustup-init into $TMPDIR and executes it, which
+  # fails when /tmp is mounted noexec, so stage it under $HOME instead.
+  rustup_tmp="$(mkdir -p "$HOME/.cache" && mktemp -d "$HOME/.cache/rustup-init.XXXXXX")"
+  trap 'rm -rf "$rustup_tmp"' EXIT
   curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs \
-    | sh -s -- -y --no-modify-path --default-toolchain stable --profile default
+    | TMPDIR="$rustup_tmp" sh -s -- -y --no-modify-path --default-toolchain stable --profile default
 fi
 
 # rust-analyzer itself comes from Mason; it needs the std sources for completion.
